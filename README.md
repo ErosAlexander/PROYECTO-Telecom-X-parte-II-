@@ -1,79 +1,121 @@
-# Proyecto Telecom-X - Parte II
+# Proyecto Telecom-X Parte II - Análisis de Cancelación de Clientes
 
-Este proyecto analiza la **cancelación de clientes** en una compañía de telecomunicaciones, aplicando técnicas de **Ciencia de Datos con Python** y modelos de **Machine Learning** para predecir el churn.
+## Introducción
 
----
+Este proyecto tiene como objetivo analizar la **cancelación de clientes (churn)** en una empresa de telecomunicaciones utilizando técnicas de **Ciencia de Datos con Python**. Se trabajó sobre un conjunto de datos que contiene información sobre clientes, contratos, servicios contratados y cargos mensuales y totales.
 
-## 1. Exploración de Datos
-
-Se analizaron las variables numéricas y categóricas del dataset para identificar patrones y relaciones importantes.
-
-### Matriz de Correlación
-Se calculó la correlación entre variables numéricas y la cancelación de clientes:
-
-![Matriz de Correlación](images/matriz_correlacion.png)
-
-> Observamos que variables como el **gasto total**, **tiempo de contrato** y **tipo de servicio de internet** tienen correlación significativa con la cancelación.
+El análisis busca identificar los **factores que más influyen en la cancelación** y proponer estrategias para **retención de clientes** basadas en los resultados obtenidos.
 
 ---
 
-## 2. Modelos Predictivos
+## Contenido del Proyecto
 
-Se construyeron varios modelos para predecir la cancelación:
+1. **Exploración de Datos**  
+   - Se examinaron las primeras filas del dataset, se eliminaron columnas irrelevantes y se transformaron variables categóricas a formato numérico mediante **One-Hot Encoding**.
+   - Se manejaron valores faltantes con un **imputador de medias** para variables numéricas.
+   - Se verificó el balance de clases (clientes que cancelaron vs. clientes activos) y se aplicó **SMOTE** para balancear la clase minoritaria en el conjunto de entrenamiento.
 
-- **Regresión Logística** (requiere normalización)
-- **Random Forest** (no requiere normalización)
+2. **Visualización de Datos**  
+   - Se creó una **matriz de correlación** de las variables numéricas para identificar relaciones importantes.
+   
+   ![Matriz de Correlación](imagenes/matriz_correlacion.png)
 
-### Evaluación de los Modelos
-Se utilizaron métricas de rendimiento como:
+   - Se analizaron variables clave frente a la cancelación:
+     - **Tiempo de contrato vs. Cancelación**  
+     - **Gasto total vs. Cancelación**  
 
-- Exactitud (Accuracy)  
-- Precisión (Precision)  
-- Recall  
-- F1-score  
+   Se utilizaron **boxplots y scatter plots mejorados** para observar patrones y tendencias.
+
+---
+
+## Modelos Predictivos
+
+Se construyeron **modelos de clasificación** para predecir la cancelación de clientes:
+
+| Modelo | Normalización | Descripción |
+|--------|---------------|-------------|
+| Regresión Logística | Sí | Sensible a la escala de datos, útil para interpretar coeficientes. |
+| KNN | Sí | Modelo basado en distancias, requiere escalado. |
+| Árbol de Decisión | No | No depende de la escala, captura relaciones complejas. |
+| Random Forest | No | Ensamble de árboles que mejora estabilidad y reduce overfitting. |
+
+### Evaluación de Modelos
+
+Se dividió el conjunto de datos en **80% entrenamiento y 20% prueba**, aplicando SMOTE en el entrenamiento para balancear las clases. Se evaluó cada modelo utilizando:
+
+- Exactitud (Accuracy)
+- Precisión
+- Recall
+- F1-score
 - Matriz de confusión
 
-![Evaluación de Modelos](images/evaluacion_modelos.png)
+![Evaluación de Modelos](imagenes/evaluacion_modelos.png)
 
-> La evaluación muestra que **Random Forest** tuvo mejor desempeño general, mientras que la Regresión Logística mostró cierta sensibilidad a la escala de los datos. No se detectó overfitting significativo gracias al balanceo con SMOTE y la validación cruzada.
-
----
-
-## 3. Análisis de Variables Relevantes
-
-Se identificaron las variables más importantes para la predicción del churn:
-
-### Top 10 Variables - Regresión Logística
-![Top 10 Variables - Logística](images/top10_logistica.png)
-
-### Top 10 Variables - Random Forest
-![Top 10 Variables - Random Forest](images/top10_rf.png)
-
-> Variables como **tiempo de contrato**, **gasto mensual**, **uso de soporte técnico** y **tipo de pago** influyen significativamente en la probabilidad de cancelación.
+**Análisis crítico:**  
+- El modelo con **mejor desempeño** fue **Random Forest**, mostrando buena capacidad de generalización.  
+- Los modelos sensibles a la escala (Regresión Logística y KNN) mejoraron significativamente tras aplicar **StandardScaler**.  
+- No se detectó overfitting grave, pero ajustar la profundidad de los árboles o el número de vecinos puede optimizar resultados.
 
 ---
 
-## 4. Estrategias de Retención
+## Análisis de Variables Relevantes
 
-Basado en los resultados obtenidos, se proponen estrategias como:
+Se analizaron las variables que más influyen en la predicción de cancelación:
 
-- Incentivos para clientes con **contratos cortos** para evitar churn.  
-- Programas de fidelización para clientes con **alto gasto mensual**.  
-- Mejora en el **soporte técnico y servicios de internet**, ya que impactan en la cancelación.  
-- Ofrecer **opciones de pago más convenientes** según la preferencia del cliente.
+### Regresión Logística
+
+Se examinaron los **coeficientes de las variables**, donde los valores positivos indican mayor probabilidad de cancelación.
+
+![Top 10 Variables más Relevantes - Regresión Logística](imagenes/top10_logistica.png)
+
+### Random Forest
+
+Se evaluó la **importancia de las variables** basada en cómo contribuyen a la reducción de la impureza en los árboles.
+
+![Top 10 Variables más Relevantes - Random Forest](imagenes/top10_rf.png)
+
+**Observaciones:**
+
+- Variables como **tipo de contrato, cargos totales y soporte técnico** son determinantes en la predicción de cancelación.
+- Los clientes con **contratos a corto plazo y pagos electrónicos** muestran mayor propensión a cancelar.
+- Estas conclusiones permiten diseñar **estrategias de retención**, como ofrecer descuentos en renovaciones, incentivos para contratos más largos o mejorar la atención al cliente.
 
 ---
 
-## 5. Detalles del Código
+## Conclusiones y Recomendaciones
 
-- Se utilizó **Google Colab** para la limpieza, codificación y modelado.  
-- Se aplicó **SMOTE** para balancear la clase de cancelación.  
-- Variables categóricas fueron transformadas con **One-Hot Encoding**.  
-- Los modelos fueron entrenados y evaluados usando **pipelines** y normalización cuando fue necesario.  
+1. Los factores más influyentes en la cancelación de clientes fueron:
+   - Tipo de contrato (Month-to-month vs. One/Two year)
+   - Cargos totales y mensuales
+   - Servicios adicionales (como Tech Support y Device Protection)
+
+2. Estrategias de retención sugeridas:
+   - Incentivar contratos de más larga duración con beneficios adicionales.
+   - Implementar programas de fidelización para clientes de alto valor.
+   - Mejorar soporte técnico y servicios opcionales que aumenten la satisfacción.
+
+3. Sobre los modelos:
+   - Random Forest mostró la mejor capacidad predictiva y estabilidad.
+   - Modelos lineales como la Regresión Logística permiten interpretar fácilmente la influencia de cada variable.
+   - Modelos basados en distancia requieren normalización para rendir adecuadamente.
 
 ---
 
-## 6. Contacto
+## Detalles Técnicos y Recursos
 
-LinkedIn: [Eros Diaz](https://www.linkedin.com/in/eros-diaz)  
-Repositorio del proyecto: [GitHub - PROYECTO-Telecom-X-parte-II](https://github.com/ErosAlexander/PROYECTO-Telecom-X-parte-II-)
+- El proyecto fue desarrollado en **Python** usando **Google Colab**.
+- Librerías principales: `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`, `imblearn`, `xgboost`.
+- Se manejaron valores faltantes con **SimpleImputer**, y el balance de clases se logró con **SMOTE**.
+- Se implementaron pipelines para combinar escalado y entrenamiento de modelos de manera eficiente.
+
+---
+
+## Contacto
+
+Eros Díaz  
+[LinkedIn](https://www.linkedin.com/in/eros-diaz)  
+
+---
+
+**Repositorio del proyecto:**  
+[PROYECTO-Telecom-X-parte-II](https://github.com/ErosAlexander/PROYECTO-Telecom-X-parte-II-)
