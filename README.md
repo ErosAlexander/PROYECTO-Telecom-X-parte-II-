@@ -1,115 +1,79 @@
-# Análisis de Cancelación de Clientes (Churn Analysis)
+# Proyecto Telecom-X - Parte II
 
-## 1. Objetivo
-
-El objetivo de este proyecto es identificar los factores que más influyen en la cancelación de clientes y construir modelos predictivos que permitan anticipar la probabilidad de churn. Con estos resultados, se buscan estrategias para mejorar la retención de clientes.
+Este proyecto analiza la **cancelación de clientes** en una compañía de telecomunicaciones, aplicando técnicas de **Ciencia de Datos con Python** y modelos de **Machine Learning** para predecir el churn.
 
 ---
 
-## 2. Preparación de Datos
+## 1. Exploración de Datos
 
-- Se eliminaron columnas irrelevantes como `CustomerID` y `phone.MultipleLines`.
-- Las variables categóricas se codificaron mediante **One-Hot Encoding**.
-- Se imputaron valores faltantes utilizando la **media** para variables numéricas.
-- Se balanceó el set de entrenamiento usando **SMOTE**, abordando el desbalance de clases.
-- Se estandarizaron las variables numéricas para modelos sensibles a la escala (Regresión Logística y KNN).
+Se analizaron las variables numéricas y categóricas del dataset para identificar patrones y relaciones importantes.
 
-**Detalle interesante:** La imputación y el balanceo se realizaron únicamente sobre el set de entrenamiento, evitando data leakage y garantizando una evaluación más realista.
+### Matriz de Correlación
+Se calculó la correlación entre variables numéricas y la cancelación de clientes:
 
----
+![Matriz de Correlación](images/matriz_correlacion.png)
 
-## 3. Análisis Exploratorio
-
-- La proporción de clientes que cancelan mostró un leve desbalance, justificando el uso de técnicas de SMOTE.
-- Se calcularon matrices de correlación sobre variables numéricas y se visualizó en un **heatmap**:
-
-![Matriz de Correlación (nombres simplificados)](C:\Users\erosd\Desktop\PROYECTOS\PROYECTO-Telecom-X-parte-II-\matriz_correlacion.png)
-
-> También disponible en el repositorio: [Matriz de Correlación](https://github.com/ErosAlexander/PROYECTO-Telecom-X-parte-II-/matriz_correlacion.png)
-
-- Boxplots revelaron tendencias importantes:
-  - Clientes con menor tiempo de contrato tienden a cancelar más.
-  - Clientes con cargos totales altos tienen mayor probabilidad de churn.
+> Observamos que variables como el **gasto total**, **tiempo de contrato** y **tipo de servicio de internet** tienen correlación significativa con la cancelación.
 
 ---
 
-## 4. Modelos Predictivos
+## 2. Modelos Predictivos
 
-Se entrenaron los siguientes modelos:
+Se construyeron varios modelos para predecir la cancelación:
 
-1. **Regresión Logística** (requiere normalización)
-2. **Random Forest** (no requiere normalización)
+- **Regresión Logística** (requiere normalización)
+- **Random Forest** (no requiere normalización)
 
-### Evaluación de Modelos
+### Evaluación de los Modelos
+Se utilizaron métricas de rendimiento como:
 
-![Evaluación de los Modelos](C:\Users\erosd\Desktop\PROYECTOS\PROYECTO-Telecom-X-parte-II-\evaluacion_modelos.png)  
-> También disponible en el repositorio: [Evaluación de los Modelos](https://github.com/ErosAlexander/PROYECTO-Telecom-X-parte-II-/evaluacion_modelos.png)
+- Exactitud (Accuracy)  
+- Precisión (Precision)  
+- Recall  
+- F1-score  
+- Matriz de confusión
 
-- Random Forest obtuvo el mejor desempeño general y capturó mejor los casos de churn.
-- Regresión Logística presentó ligero underfitting, principalmente por la naturaleza no lineal de algunas relaciones.
+![Evaluación de Modelos](images/evaluacion_modelos.png)
 
----
-
-## 5. Variables más Relevantes
-
-### Regresión Logística (Top 10 variables)
-
-![Top 10 Variables más Relevantes - Regresión Logística](C:\Users\erosd\Desktop\PROYECTOS\PROYECTO-Telecom-X-parte-II-\top10_logistica.png)  
-> Repositorio: [Top 10 Variables - Logística](https://github.com/ErosAlexander/PROYECTO-Telecom-X-parte-II-/top10_logistica.png)
-
-- Las variables con coeficientes positivos incrementan la probabilidad de churn, las negativas la disminuyen.
-
-### Random Forest (Top 10 variables)
-
-![Top 10 Variables más Relevantes - Random Forest](C:\Users\erosd\Desktop\PROYECTOS\PROYECTO-Telecom-X-parte-II-\top10_rf.png)  
-> Repositorio: [Top 10 Variables - Random Forest](https://github.com/ErosAlexander/PROYECTO-Telecom-X-parte-II-/top10_rf.png)
-
-- La importancia de las variables coincide en gran medida con la Regresión Logística, reforzando su relevancia.
+> La evaluación muestra que **Random Forest** tuvo mejor desempeño general, mientras que la Regresión Logística mostró cierta sensibilidad a la escala de los datos. No se detectó overfitting significativo gracias al balanceo con SMOTE y la validación cruzada.
 
 ---
 
-## 6. Principales Factores de Cancelación
+## 3. Análisis de Variables Relevantes
 
-1. **Tipo de contrato:** Clientes con contratos cortos (month-to-month) tienen más riesgo de churn.  
-2. **Método de pago:** Pagos electrónicos o sin automatización aumentan la probabilidad de cancelación.  
-3. **Soporte técnico:** La ausencia de soporte reduce la fidelidad del cliente.  
-4. **Tipo de internet:** Fibra Óptica se asocia ligeramente con mayor churn.  
-5. **Gasto y uso diario:** Clientes con cargos totales altos y mayor actividad diaria muestran tendencia a cancelar.
+Se identificaron las variables más importantes para la predicción del churn:
 
----
+### Top 10 Variables - Regresión Logística
+![Top 10 Variables - Logística](images/top10_logistica.png)
 
-## 7. Estrategias de Retención
+### Top 10 Variables - Random Forest
+![Top 10 Variables - Random Forest](images/top10_rf.png)
 
-- Incentivar contratos de mayor duración (descuentos o beneficios).  
-- Automatizar métodos de pago.  
-- Mejorar el soporte técnico para clientes de alto riesgo.  
-- Promociones personalizadas según consumo y tipo de servicio.  
-- Programas de fidelización para clientes con mayor antigüedad y actividad.
+> Variables como **tiempo de contrato**, **gasto mensual**, **uso de soporte técnico** y **tipo de pago** influyen significativamente en la probabilidad de cancelación.
 
 ---
 
-## 8. Conclusión
+## 4. Estrategias de Retención
 
-- **Random Forest** fue el modelo con mejor desempeño y mejor Recall, capturando relaciones complejas.  
-- El análisis combinado con Regresión Logística permitió identificar los factores críticos de churn.  
-- Las estrategias propuestas están directamente basadas en los insights obtenidos.
+Basado en los resultados obtenidos, se proponen estrategias como:
 
----
-
-## 9. Detalles del Código
-
-- Se utilizó **pipeline** para combinar escalado y modelos, evitando errores de normalización.  
-- Se aplicó **SMOTE** solo sobre los datos de entrenamiento para evitar data leakage.  
-- La imputación y selección de variables se hizo de manera coherente con las necesidades de cada modelo.  
+- Incentivos para clientes con **contratos cortos** para evitar churn.  
+- Programas de fidelización para clientes con **alto gasto mensual**.  
+- Mejora en el **soporte técnico y servicios de internet**, ya que impactan en la cancelación.  
+- Ofrecer **opciones de pago más convenientes** según la preferencia del cliente.
 
 ---
 
-## 10. Contacto
+## 5. Detalles del Código
 
-- **LinkedIn:** [www.linkedin.com/in/eros-diaz](https://www.linkedin.com/in/eros-diaz)  
-- **Repositorio del proyecto:** [GitHub](https://github.com/ErosAlexander/PROYECTO-Telecom-X-parte-II-)
+- Se utilizó **Google Colab** para la limpieza, codificación y modelado.  
+- Se aplicó **SMOTE** para balancear la clase de cancelación.  
+- Variables categóricas fueron transformadas con **One-Hot Encoding**.  
+- Los modelos fueron entrenados y evaluados usando **pipelines** y normalización cuando fue necesario.  
 
 ---
 
-**Autor:** Eros Díaz  
-**Fecha:** 2025-08-17
+## 6. Contacto
+
+LinkedIn: [Eros Diaz](https://www.linkedin.com/in/eros-diaz)  
+Repositorio del proyecto: [GitHub - PROYECTO-Telecom-X-parte-II](https://github.com/ErosAlexander/PROYECTO-Telecom-X-parte-II-)
