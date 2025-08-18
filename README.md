@@ -18,7 +18,7 @@ El análisis busca identificar los **factores que más influyen en la cancelaci�
 2. **Visualización de Datos**  
    - Se creó una **matriz de correlación** de las variables numéricas para identificar relaciones importantes.
    
-   ![Matriz de Correlación](imagenes/matriz_correlacion.png)
+   ![Matriz de Correlación](/imagenes/Matriz%20de%20Correlación%20(nombres%20simplificados).png)
 
    - Se analizaron variables clave frente a la cancelación:
      - **Tiempo de contrato vs. Cancelación**  
@@ -49,7 +49,7 @@ Se dividió el conjunto de datos en **80% entrenamiento y 20% prueba**, aplicand
 - F1-score
 - Matriz de confusión
 
-![Evaluación de Modelos](imagenes/evaluacion_modelos.png)
+![Evaluación de Modelos](/imagenes/grafico%20de%20Evaluacion%20de%20los%20Modelos.png)
 
 **Análisis crítico:**  
 - El modelo con **mejor desempeño** fue **Random Forest**, mostrando buena capacidad de generalización.  
@@ -66,13 +66,13 @@ Se analizaron las variables que más influyen en la predicción de cancelación:
 
 Se examinaron los **coeficientes de las variables**, donde los valores positivos indican mayor probabilidad de cancelación.
 
-![Top 10 Variables más Relevantes - Regresión Logística](imagenes/top10_logistica.png)
+![Top 10 Variables más Relevantes - Regresión Logística](/imagenes/Top%2010%20Variables%20más%20Relevantes%20-%20Regresión%20Logística.png)
 
 ### Random Forest
 
 Se evaluó la **importancia de las variables** basada en cómo contribuyen a la reducción de la impureza en los árboles.
 
-![Top 10 Variables más Relevantes - Random Forest](imagenes/top10_rf.png)
+![Top 10 Variables más Relevantes - Random Forest](/imagenes/Top%2010%20Variables%20más%20Relevantes%20-%20Random%20Forest.png)
 
 **Observaciones:**
 
